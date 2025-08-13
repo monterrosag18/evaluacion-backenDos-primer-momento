@@ -5,15 +5,18 @@ import jakarta.persistence.*;
 @Entity
 public class Curso {
 
-    @I
-    @Ge(strategy = IDENTITY)
+        // Identificador único del curso
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private String nombre
+        // Nombre del curso
+        private String nombre;
 
+    // Relación muchos a uno con Docente
     @ManyToOne
-    @JoinColumn(name="fk_docente", referencedColumnName = "id");
+    @JoinColumn(name="fk_docente", referencedColumnName = "id")
     @JsonBackReference(value = "docente-curso")
-    Docente docente
+    private Docente docente;
 
     public Curso() {
     }

@@ -4,20 +4,26 @@ import jakarta.persistence.*;
 
 import java.util.List;
 
-@Entit
+// Entidad Docente
+@Entity
 public class Docente {
 
 
+    // Identificador único del docente
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
 
-    private  String especialidad;
+    // Especialidad del docente
+    private String especialidad;
 
+    // Relación uno a muchos con Curso
     @OneToMany(mappedBy = "docente")
     @JsonManagedReference(value = "docente-curso")
     private List<Curso> cursos;
 
+    // Relación uno a uno con Usuario
     @OneToOne
     @JoinColumn(name = "fk_usuario", referencedColumnName = "id_usuario")
     @JsonManagedReference(value = "docente-usuario")
